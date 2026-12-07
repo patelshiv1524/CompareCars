@@ -86,4 +86,4 @@ Prices, costs and rebates are **estimates** to help you shop. Always confirm wit
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 CompareCars - By Shiv Patel
