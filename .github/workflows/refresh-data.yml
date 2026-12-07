@@ -1,0 +1,36 @@
+# Refreshes the car list from Natural Resources Canada once a month, for free.
+# If the data changed, it opens a pull request so you can look before it goes into the app.
+# One-time setup on GitHub: Settings > Actions > General > Workflow permissions >
+# tick "Allow GitHub Actions to create and approve pull requests".
+name: Refresh car data
+
+on:
+  schedule:
+    - cron: '0 12 1 * *' # 1st of every month, 12:00 UTC (7 or 8 AM Eastern)
+  workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run import-cars
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: data/refresh-cars
+          commit-message: 'Refresh car data from NRCan'
+          title: 'Refresh car data from NRCan'
+          body: |
+            Monthly refresh of `src/features/cars/data/cars.generated.json` from Natural Resources Canada.
+            Check the diff, then merge to ship it (and run `eas update` if you use EAS Update).
+          add-paths: src/features/cars/data/cars.generated.json
+          delete-branch: true
