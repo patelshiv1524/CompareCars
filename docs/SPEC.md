@@ -173,7 +173,7 @@ scripts/import-cars.mjs  Builds the car list from NRCan CSV files
 
 ## 7. Release plan
 
-1. Apple Developer Program ($99 USD a year, the only cost).
+1. Apple Developer Program.
 2. `eas build -p ios`, then `eas submit -p ios`.
 3. App Store listing: "CompareCars: Canada Car Prices", subtitle "Compare specs, costs & safety", category Utilities or Reference, rated 4+.
 4. A privacy policy page, such as on GitHub Pages.
