@@ -4,7 +4,7 @@
 
 ![CompareCars screenshots](docs/screenshots/banner.png)
 
-> **Live web demo:** _coming soon on GitHub Pages_. The demo is the same app running in a browser. Some phone-only features, such as the VIN camera scanner and vibration, only work in the iPhone app.
+> **▶ Try the live web demo: [patelshiv1524.github.io/CompareCars](https://patelshiv1524.github.io/CompareCars/)**. The demo is the same app running in a browser. Some phone-only features, such as the VIN camera scanner and vibration, only work in the iPhone app.
 
 ---
 
